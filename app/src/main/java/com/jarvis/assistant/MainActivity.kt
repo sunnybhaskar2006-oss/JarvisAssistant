@@ -42,6 +42,19 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Start Always-Listening Foreground Service
+        try {
+            val listenIntent = android.content.Intent(this, com.jarvis.assistant.voice.JarvisListeningService::class.java)
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                startForegroundService(listenIntent)
+            } else {
+                startService(listenIntent)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
         controller = DeviceController(this)
         storage = SecureStorage(this)
         tts = TextToSpeech(this, this)
