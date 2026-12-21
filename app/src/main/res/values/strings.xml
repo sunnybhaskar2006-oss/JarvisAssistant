@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">JARVIS</string>
+    <string name="accessibility_desc">Allows JARVIS to scroll, click, and automate screen actions only with your permission and secret code.</string>
+</resources>
